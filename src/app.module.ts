@@ -4,6 +4,8 @@ import { ConfigModule } from '@nestjs/config';
 import { PrismaModule } from './prisma/prisma.module';
 import { CreateAccountController } from './controllers/create-account.controller';
 import { envShcema } from './env';
+import { AuthModule } from './auth/auth.module';
+import { AuthenticateController } from './controllers/authenticate-controller';
 
 @Module({
   imports: [
@@ -13,8 +15,9 @@ import { envShcema } from './env';
       envFilePath: '.env',
     }),
     PrismaModule,
+    AuthModule,
   ],
-  controllers: [CreateAccountController],
+  controllers: [CreateAccountController, AuthenticateController],
   providers: [PrismaService],
 })
 export class AppModule {}
